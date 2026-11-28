@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketFoundry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="logo" data-go="landing" title="Marketing site">
+      <svg class="logo-mark" viewBox="0 0 28 26" aria-hidden="true"><path d="M2 24V10l6 4V8l6 4V6l6 4V2h6v22z" fill="#f59e0b"/><rect x="6" y="17" width="3" height="3" fill="#fff"/><rect x="12" y="17" width="3" height="3" fill="#fff"/><rect x="18" y="17" width="3" height="3" fill="#fff"/></svg>
+      <div><b>PocketFoundry</b><small>TURN IDEAS INTO REAL SOFTWARE</small></div>
+    </div>
+    <button class="ws" data-menu="wsMenu" aria-haspopup="true">
+      <i data-lucide="github"></i>
+      <span><small>Workspace</small><b id="wsName">travel-saas</b></span>
+      <i data-lucide="chevrons-up-down"></i>
+    </button>
+    <div class="menu" id="wsMenu" style="left:12px;top:108px;width:208px">
+      <div class="mh">Workspaces</div>
+      <button data-act="ws" data-ws="travel-saas"><i data-lucide="plane"></i>travel-saas</button>
+      <button data-act="ws" data-ws="better-auth-clone"><i data-lucide="key-round"></i>better-auth-clone</button>
+      <button data-act="ws" data-ws="new-project"><i data-lucide="sprout"></i>new-project</button>
+      <div class="sep" style="margin:6px 0"></div>
+      <button data-go="new-project"><i data-lucide="plus"></i>New Project</button>
+    </div>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <div class="health">
+      <div class="h">Factory Health <span class="badge t-orange"><span class="d"></span>1 issue</span></div>
+      <div class="r"><i data-lucide="bot"></i><span>Agents</span><span>6/7</span></div>
+      <div class="r"><i data-lucide="cpu"></i><span>Runners</span><span>3/3</span></div>
+      <div class="r"><i data-lucide="hard-drive"></i><span>Storage</span><span>42 GB</span></div>
+      <div class="r"><i data-lucide="gauge"></i><span>Compute (Today)</span><span class="b">38%</span></div>
+    </div>
+    <div class="ver">PocketFoundry v0.1.0</div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="iconbtn burger" data-act="burger" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+      <button class="tab active" data-go="floor"><i data-lucide="factory"></i>Factory</button>
+      <button class="tab" data-act="chat"><i data-lucide="message-square"></i>Chat</button>
+      <button class="tab" data-go="runs"><i data-lucide="circle-play"></i>Runs</button>
+      <button class="tab" data-go="agents"><i data-lucide="bot"></i>Agents</button>
+      <button class="tab" data-go="artifacts"><i data-lucide="file-text"></i>Docs</button>
+      <button class="searchbtn" data-act="palette"><i data-lucide="search"></i>Search runs, tasks, docs...<kbd>⌘K</kbd></button>
+      <button class="iconbtn" data-menu="notifMenu" aria-label="Notifications" style="margin-left:10px"><i data-lucide="bell"></i><span class="pip"></span></button>
+      <div class="menu" id="notifMenu" style="right:60px;top:52px;width:330px"></div>
+      <button class="avatar" data-menu="userMenu" aria-label="Account" style="margin-left:6px">D</button>
+      <div class="menu" id="userMenu" style="right:16px;top:52px">
+        <div class="mh">Dhanush · coder.dhanush</div>
+        <button data-go="settings/billing"><i data-lucide="user"></i>Profile & Team</button>
+        <button data-go="settings"><i data-lucide="settings"></i>Settings</button>
+        <button data-go="landing"><i data-lucide="globe"></i>Marketing site</button>
+        <button data-go="landing"><i data-lucide="log-out"></i>Sign out</button>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+<div id="bare"></div>
+
+<div class="scrim" id="scrim" data-act="closeAll"></div>
+<aside class="drawer" id="chatDrawer" aria-label="Factory chat">
+  <div class="drawer-h"><span class="tile t-blue sm"><i data-lucide="workflow"></i></span><div><h3>Factory Chat</h3><small class="muted">orchestrator-agent · routes to the right agent</small></div><button class="iconbtn ml" data-act="closeAll" aria-label="Close"><i data-lucide="x"></i></button></div>
+  <div class="drawer-b chat-feed" id="chatFeed"></div>
+  <div class="drawer-f"><form class="chat-input" id="chatForm" style="margin:0"><input id="chatIn" placeholder="Ask the factory anything..." autocomplete="off"><button class="btn primary" aria-label="Send"><i data-lucide="send"></i></button></form></div>
+</aside>
+<aside class="drawer" id="sideDrawer" aria-label="Details"></aside>
+<div class="palette" id="palette" role="dialog" aria-label="Command palette">
+  <input id="palIn" placeholder="Jump to a screen or run an action..." autocomplete="off">
+  <div class="pl" id="palList"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/core.js"></script>
+<script src="js/views/project.js"></script>
+<script src="js/views/factory.js"></script>
+<script src="js/views/quality.js"></script>
+<script src="js/views/knowledge.js"></script>
+<script src="js/views/settings.js"></script>
+<script src="js/views/landing.js"></script>
+<script>boot();</script>
+</body>
+</html>

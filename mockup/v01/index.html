@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketFoundry v0.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="logo" data-go="home">
+      <svg class="logo-mark" viewBox="0 0 28 26" aria-hidden="true"><path d="M2 24V10l6 4V8l6 4V6l6 4V2h6v22z" fill="#f59e0b"/><rect x="6" y="17" width="3" height="3" fill="#fff"/><rect x="12" y="17" width="3" height="3" fill="#fff"/><rect x="18" y="17" width="3" height="3" fill="#fff"/></svg>
+      <div><b>PocketFoundry</b><small>OPINIONATED AGENTIC SDLC · v0.1</small></div>
+    </div>
+    <button class="ws" data-menu="wsMenu" aria-haspopup="true">
+      <i data-lucide="github"></i>
+      <span><small>Greenfield project</small><b>travel-saas</b></span>
+      <i data-lucide="chevrons-up-down"></i>
+    </button>
+    <div class="menu" id="wsMenu" style="left:12px;top:108px;width:208px">
+      <div class="mh">Projects</div>
+      <button data-go="home"><i data-lucide="plane"></i>travel-saas</button>
+      <div class="sep" style="margin:6px 0"></div>
+      <button data-go="guide/new"><i data-lucide="plus"></i>New greenfield project</button>
+    </div>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <div class="health" id="sideTotals"></div>
+    <div class="ver">ASDLC · Gas City · LiteLLM</div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="iconbtn burger" data-act="burger" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+      <button class="tab active" data-go="home"><i data-lucide="factory"></i>Factory</button>
+      <button class="tab" data-go="trace"><i data-lucide="git-fork"></i>Trace</button>
+      <button class="tab" data-go="guide"><i data-lucide="messages-square"></i>Guide</button>
+      <button class="btn primary sm" data-go="tickets/new" style="margin-left:8px"><i data-lucide="plus"></i>New ticket</button>
+      <button class="searchbtn" data-act="palette"><i data-lucide="search"></i>Search specs, PBIs, ADRs...<kbd>⌘K</kbd></button>
+      <button class="iconbtn" data-go="inbox" aria-label="Inbox" style="margin-left:10px"><i data-lucide="bell"></i><span class="pip"></span></button>
+      <span class="avatar" style="margin-left:6px" title="Dhanush · Owner">D</span>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+<div class="scrim" id="scrim" data-act="closeAll"></div>
+<aside class="drawer" id="sideDrawer" aria-label="Details"></aside>
+<div class="palette" id="palette" role="dialog" aria-label="Command palette">
+  <input id="palIn" placeholder="Jump to a screen, spec, PBI, ADR..." autocomplete="off">
+  <div class="pl" id="palList"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/guide.js"></script>
+<script src="js/views/desk.js"></script>
+<script src="js/views/tickets.js"></script>
+<script src="js/views/architecture.js"></script>
+<script src="js/views/define.js"></script>
+<script src="js/views/backlog.js"></script>
+<script src="js/views/runs.js"></script>
+<script src="js/views/reviews.js"></script>
+<script src="js/views/inbox.js"></script>
+<script src="js/views/trace.js"></script>
+<script src="js/views/cost.js"></script>
+<script src="js/views/audit.js"></script>
+<script src="js/views/settings.js"></script>
+<script>boot();</script>
+</body>
+</html>
